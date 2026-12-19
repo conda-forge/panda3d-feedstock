@@ -139,7 +139,7 @@ index d64741f39f..8382effa0a 100755
 +                LibName("OPENEXR", GetThirdpartyDir() + "lib/Half" + suffix + ".lib")
 +        IncDirectory("OPENEXR", GetThirdpartyDir() + "include/OpenEXR")
 +        IncDirectory("OPENEXR", GetThirdpartyDir() + "include/Imath")
-+    if (PkgSkip("JPEG")==0):     LibName("JPEG",     GetThirdpartyDir() + "lib/jpeg-static.lib")
++    if (PkgSkip("JPEG")==0):     LibName("JPEG",     GetThirdpartyDir() + "lib/jpeg.lib")
 +    if (PkgSkip("ZLIB")==0):     LibName("ZLIB",     GetThirdpartyDir() + "lib/zlibstatic.lib")
 +    if (PkgSkip("VRPN")==0):     LibName("VRPN",     GetThirdpartyDir() + "lib/vrpn.lib")
 +    if (PkgSkip("VRPN")==0):     LibName("VRPN",     GetThirdpartyDir() + "lib/quat.lib")
