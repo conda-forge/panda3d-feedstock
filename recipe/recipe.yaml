@@ -75,7 +75,7 @@ requirements:
         - rsync
         - bison
     - cmake
-    - pkg-config
+    - pkgconf
     - doxygen
     - python
     - if: build_platform != target_platform
