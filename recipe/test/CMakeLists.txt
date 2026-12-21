@@ -8,6 +8,10 @@ set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}")
 
 find_package(Panda3d REQUIRED)
 find_package(Eigen3 REQUIRED CONFIG)
+# Panda3D headers have inline functions using pthread directly, which is not part
+# of libc before glibc 2.34
+set(THREADS_PREFER_PTHREAD_FLAG ON)
+find_package(Threads REQUIRED)
 
 add_executable(TestExe test.cpp)
 target_link_libraries(TestExe PUBLIC 
@@ -26,6 +30,7 @@ target_link_libraries(TestHeadless PUBLIC
   panda3d::panda
   panda3d::pandaexpress
   panda3d::p3dtoolconfig
-  panda3d::p3dtool)
+  panda3d::p3dtool
+  Threads::Threads)
 get_filename_component(Panda3d_LIBRARY_DIR "${Panda3d_panda_LIBRARY}" DIRECTORY)
 set_target_properties(TestHeadless PROPERTIES BUILD_RPATH "${Panda3d_LIBRARY_DIR}")
