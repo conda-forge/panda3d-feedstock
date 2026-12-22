@@ -156,6 +156,11 @@ cd build
 # Fix install-name on darwin
 if [[ "$target_platform" == osx-* ]]; then
   for file in lib/*.dylib bin/* panda3d/*.so direct/*.so; do
+    # Unversioned dylibs are symlinks to the versioned ones: do not process them,
+    # as it would set the unversioned install name on the versioned dylib
+    if [[ -L $file ]]; then
+      continue
+    fi
     if [[ $file == *".dylib" ]]; then
       install_name_tool -id @rpath/$(basename "$file") $file
     fi
@@ -177,10 +182,13 @@ cp -r direct $SP_DIR
 cp -r bin/* $PREFIX/bin
 
 # Install lib
+# Symlinks must be preserved: if unversioned libs are installed as copies, both
+# copies get loaded at runtime on macOS (see issue #90).
+# -R is required for -P to be honored by non-GNU cp
 mkdir $PREFIX/lib || true
 for file in lib/*.*; do
   if [ -f "$file" ]; then
-    cp "$file"                       $PREFIX/lib
+    cp -R -P "$file"                 $PREFIX/lib
   fi
 done
 

@@ -42,7 +42,7 @@ source:
       - patches/0009-enable-c-17-for-MSVC.patch
 
 build:
-  number: 15
+  number: 16
   dynamic_linking:
     missing_dso_allowlist:
       - if: osx
